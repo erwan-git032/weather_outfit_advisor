@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Weather & Outfit Advisor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; transition: background 0.8s ease; }
+        .glass { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .theme-sunny-day { background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%); }
+        .theme-cloudy-day { background: linear-gradient(135deg, #bdc3c7 0%, #7f8c8d 100%); }
+        .theme-rainy-day { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+        .theme-thunder-day { background: linear-gradient(135deg, #373b44 0%, #4b5158 100%); }
+        .theme-default-day { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .theme-night { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+        .theme-rainy-night { background: linear-gradient(135deg, #232526 0%, #414345 100%); }
+        .theme-cloudy-night { background: linear-gradient(135deg, #3e5151 0%, #decba4 100%); }
+    </style>
+</head>
+
+<body
+  class="min-h-screen flex items-center justify-center p-5"
+  {% if weather_data %}
+    data-condition="{{ description }}"
+    data-sunrise="{{ lever_soleil }}"
+    data-sunset="{{ coucher_soleil }}"
+  {% endif %}
+>
+    <div class="w-full max-w-2xl space-y-6">
+        <header class="text-center text-white">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg">
+                <i class="fas fa-cloud-sun"></i> Weather Advisor
+            </h1>
+            <p class="text-white/80 text-sm">Découvrez la météo et les conseils vestimentaires</p>
+        </header>
+
+        <div class="glass rounded-full p-1.5 shadow-xl">
+            <form method="POST" action="/get_weather" class="flex items-center gap-2">
+                <i class="fas fa-search text-white/70 ml-5"></i>
+                <input 
+                    type="text" 
+                    name="city_name" 
+                    placeholder="Entrez une ville..." 
+                    required
+                    class="flex-1 bg-transparent border-none outline-none text-white placeholder-white/70 px-2"
+                >
+                <button type="submit" class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white flex items-center justify-center hover:scale-105 transition shadow-lg">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        {% if weather_data %}
+        <div class="glass rounded-3xl p-8 shadow-2xl text-white space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-xl"></i> {{ ville_nom }}
+                    </h2>
+                    <p class="text-white/60 text-sm">{{ lat }}° N, {{ lon }}° E</p>
+                </div>
+                {% if icon_url %}
+                <img src="{{ icon_url }}" alt="{{ description }}" class="w-24 h-24 drop-shadow-lg">
+                {% endif %}
+            </div>
+
+            <div class="text-center py-6">
+                <div class="text-7xl font-bold mb-2">{{ temperature | round(1) }}°C</div>
+                <p class="text-2xl font-medium mb-2 capitalize">{{ description }}</p>
+                <p class="text-white/80"><i class="fas fa-temperature-half"></i> Ressenti : {{ sensation | round(1) }}°C</p>
+            </div>
+
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="glass rounded-2xl p-4 flex items-center gap-3 hover:bg-white/20 transition">
+                    <i class="fas fa-droplet text-3xl"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Humidité</p>
+                        <p class="text-xl font-semibold">{{ humidite }}%</p>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 flex items-center gap-3 hover:bg-white/20 transition">
+                    <i class="fas fa-gauge text-3xl"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Pression</p>
+                        <p class="text-xl font-semibold">{{ pression }} hPa</p>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 flex items-center gap-3 hover:bg-white/20 transition">
+                    <i class="fas fa-wind text-3xl"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Vent</p>
+                        <p class="text-xl font-semibold">{{ vitesse_vent | round(1) }} km/h</p>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 flex items-center gap-3 hover:bg-white/20 transition">
+                    <i class="fas fa-eye text-3xl"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Visibilité</p>
+                        <p class="text-xl font-semibold">{{ visibilite }} km</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5 flex items-center justify-around">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-sun text-4xl text-yellow-300"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Lever</p>
+                        <p class="text-lg font-semibold">{{ lever_soleil }}</p>
+                    </div>
+                </div>
+                <div class="w-px h-12 bg-white/30"></div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-moon text-4xl text-orange-400"></i>
+                    <div>
+                        <p class="text-white/70 text-sm">Coucher</p>
+                        <p class="text-lg font-semibold">{{ coucher_soleil }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6">
+                <h3 class="text-xl font-semibold mb-3 flex items-center gap-2">
+                    <i class="fas fa-shirt"></i> Conseil Tenue
+                </h3>
+                <p class="text-white/90 leading-relaxed">{{ conseil_tenue | safe }}</p>
+            </div>
+        </div>
+
+        {% elif error_message %}
+        <div class="glass rounded-3xl p-12 text-center text-white">
+            <i class="fas fa-exclamation-triangle text-6xl text-red-400 mb-4"></i>
+            <p class="text-xl">{{ error_message }}</p>
+        </div>
+
+        {% else %}
+        <div class="glass rounded-3xl p-12 text-center text-white">
+            <i class="fas fa-cloud-sun-rain text-6xl text-white/60 mb-4"></i>
+            <p class="text-xl text-white/80">Entrez une ville pour découvrir la météo</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

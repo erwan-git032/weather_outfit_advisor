@@ -1,0 +1,39 @@
+.theme-sunny-day {
+  background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%);
+}
+
+.theme-cloudy-day {
+  background: linear-gradient(135deg, #bdc3c7 0%, #7f8c8d 100%);
+}
+
+.theme-rainy-day {
+  background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+}
+
+.theme-thunder-day {
+  background: linear-gradient(135deg, #373b44 0%, #4b5158 100%);
+}
+
+.theme-default-day {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-night {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+
+.theme-rainy-night {
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+}
+
+.theme-cloudy-night {
+  background: linear-gradient(135deg, #3e5151 0%, #decba4 100%);
+}
+
+/* Effet glass (déjà dans le HTML mais backup) */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
